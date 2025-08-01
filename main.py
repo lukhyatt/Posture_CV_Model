@@ -131,17 +131,10 @@ class BooleanEdgeTrigger:
                     cv2.circle(frame, (x, y), 4, (0, 255, 0), -1)
 
             # Evaluate detectors
-            rh = right_hand_raised(kps)
-            sq = is_squat(kps)
-            ac = arms_crossed(kps)
 
             # Edge triggers → actions
-            if (edge := right_hand_trigger.update(rh)) == "rising":
-                on_event("RIGHT_HAND_RAISED")
-            if (edge := squat_trigger.update(sq)) == "rising":
-                on_event("SQUAT_STARTED")
-            if (edge := crossed_trigger.update(ac)) == "rising":
-                on_event("ARMS_CROSSED")
+            #if (edge := right_hand_trigger.update(rh)) == "rising":
+                #on_event("RIGHT_HAND_RAISED")
 
             # FPS
             fps_times.append(time.time() - t0)
