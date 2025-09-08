@@ -84,9 +84,11 @@ def is_slouching(kps):
     hips_y = LH[1]
     return (spine_angle < 100) and (shoulders_y > hips_y + 80)
 
-def on_event(event_name):
+def on_event():
     #placeholder event
-    print(f"[ACTION] {event_name} at {time.strftime('%H:%M:%S')}")
+    print("slouching")
+
+
 # ========== Debounce / state machine ==========
 class BooleanEdgeTrigger:
     """Fires once when a boolean condition transitions from False->True (rise) or True->False (fall)."""
@@ -113,7 +115,7 @@ class BooleanEdgeTrigger:
             return
 
         # One trigger per detector
-        Slouch_trigger_detector = BooleanEdgeTrigger(min_frames_on=10, min_frames_off=10)
+        slouch_trigger = BooleanEdgeTrigger(min_frames_on=10, min_frames_off=10)
 
         fps_times = deque(maxlen=20)
 
@@ -131,10 +133,11 @@ class BooleanEdgeTrigger:
                     cv2.circle(frame, (x, y), 4, (0, 255, 0), -1)
 
             # Evaluate detectors
+            sl = is_slouching(kps)
 
             # Edge triggers → actions
-            #if (edge := right_hand_trigger.update(rh)) == "rising":
-                #on_event("RIGHT_HAND_RAISED")
+            if (edge := slouch_trigger.update(sl)) == "rising":
+                on_event()
 
             # FPS
             fps_times.append(time.time() - t0)
