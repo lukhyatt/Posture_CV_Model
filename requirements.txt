@@ -1,0 +1,18 @@
+# --- core: pose estimation ---
+mediapipe~=0.10.14
+
+# --- data handling / recorder ---
+numpy>=1.26,<2.0
+pandas~=2.2
+pyarrow~=16.0        # parquet writer for landmark sessions
+
+# --- offline analysis ---
+jupyterlab~=4.2
+matplotlib~=3.9
+seaborn~=0.13        # optional, but nice for overlaid distributions
+
+# --- modeling (step 3+) ---
+scikit-learn~=1.5
+
+# --- alerting (step 4, uncomment when you get there) ---
+# desktop-notifier~=6.0
